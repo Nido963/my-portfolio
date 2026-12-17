@@ -1,221 +1,176 @@
-/* ================= Bio / About ================= */
-
+/* The same black stage, typefaces and accent as the rest of the portfolio. */
 .bio {
-  background: #000;
-  color: #fff;
-  font-family: var(--f-barlow);
-  font-weight: 200; /* Wix "barlow-extralight" */
+  --rule: 1px solid #353535;
+  --section-space: clamp(42px, 6vw, 76px);
+  --quote: Georgia, 'Times New Roman', serif;
+  color: #dedede;
+  font: 400 18px/1.58 var(--f-barlow);
+  padding-inline: 6px;
+  overflow-wrap: break-word;
 }
-.bio b,
-.bio strong {
-  font-weight: 500; /* Wix synthesises bold from the extralight cut */
-}
-
-.bio-h {
-  font-family: var(--f-mono);
+.bio :is(h1, h2, h3) {
+  font-family: var(--f-mont);
+  color: white;
   font-weight: 700;
-  font-size: 30px;
-  line-height: 1.17;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-wrap: balance;
 }
-
-/* ---------- Collective intro ---------- */
-.bio-intro {
-  padding: 146px 0 0 90px;
+.bio h2 {
+  font-size: clamp(29px, 3.4vw, 39px);
+  margin-bottom: 24px;
 }
-.bio-intro__text {
-  width: 757px;
-  max-width: 100%;
-  font-size: 16px;
-  line-height: 1.7;
-  text-align: justify;
+.bio :is(figure, blockquote) { margin: 0; }
+.bio a {
+  text-underline-offset: .28em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #777;
 }
-
-/* ---------- Founder ---------- */
-.bio-founder {
-  position: relative;
+.bio a:is(:hover, :focus-visible), .bio a:hover h3 { color: var(--accent); }
+.bio a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.bio-section {
+  border-top: var(--rule);
+  padding-block: var(--section-space);
 }
-.bio-founder__stage {
-  position: relative;
-  height: 492px;
+.bio-copy p + p { margin-top: 1em; }
+.bio-label, .bio figcaption {
+  font: 400 15px/1.5 var(--f-mono);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .08em;
 }
-.bio-founder__portrait {
-  position: absolute;
-  left: 360px;
-  top: 0;
-  width: 420px;
+.bio-hero {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  grid-template-rows: auto auto;
+  align-content: center;
+  padding: clamp(15px, 3vw, 40px) 0 0;
 }
-.bio-founder__portrait img {
-  width: 420px;
-  height: 549px;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
-}
-.bio-founder__caption {
-  position: absolute;
-  left: 90px;
-  top: 288px;
+.bio-identity {
+  align-self: end;
   z-index: 1;
 }
-.bio-founder__quote {
-  width: 345px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.7;
-  text-align: justify;
+.bio h1 {
+  margin: 12px 0 6px -.045em;
+  font-size: clamp(54px, 7.5vw, 85px);
+  letter-spacing: -.065em;
 }
-.bio-founder__role {
-  margin-top: -5px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.7;
-}
-.bio-founder__text {
-  position: relative;
-  z-index: 1;
-  width: 799px;
-  max-width: 100%;
-  margin-left: 90px;
-  font-size: 16px;
-  line-height: 1.7;
-  text-align: justify;
-}
-
-/* ---------- Rules ---------- */
-.bio-rule {
-  border: 0;
-  border-top: 2px solid #fff;
-  margin: 23px 0 0;
+.bio-affiliation { font-weight: 500; font-size: 19px; color: #c6c6c6; }
+.bio-portrait {
+  grid-area: 1 / 2 / 3 / 3;
   width: 100%;
+  height: auto;
+  align-self: end;
+  filter: grayscale(1);
+  mask-image: linear-gradient(black 77%, transparent 100%);
 }
-
-/* ---------- Professional experiences ---------- */
-.bio-exp {
-  padding: 31px 0 10px;
+.bio-lead { max-width: 480px; margin: 28px 26px 42px 0; }
+.bio-question, .bio-breath-intro {
+  color: white;
+  font: italic clamp(26px, 3vw, 34px)/1.2 var(--quote);
+  letter-spacing: -.018em;
+  text-wrap: pretty;
 }
-.bio-spaced-h {
-  margin-left: 60px;
-  font-family: var(--f-mono);
-  font-weight: 700;
-  font-size: 26px;
-  letter-spacing: -0.1em;
-  white-space: pre-wrap;
-  line-height: 1.2;
+.bio-question { margin-bottom: 20px; }
+.bio-actions { display: flex; flex-wrap: wrap; gap: 0 30px; margin-top: 20px; }
+.bio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  font: 400 16px/1.5 var(--f-mono);
+  text-decoration: none;
+  border-bottom: 1px solid #666;
+  color: #fff;
 }
-.bio-exp__block {
-  margin: 20px 0 0 90px;
-  max-width: 861px;
+.bio-link span, .bio-works span, .bio-email span { color: var(--accent); }
+.bio-practice, .bio-collective, .bio-bookings {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
 }
-.bio-exp__block:first-of-type {
-  margin-top: 22px;
+.bio-statement { align-self: center; }
+.bio-statement::before {
+  content: '';
+  display: block;
+  width: 54px;
+  border-top: 2px solid var(--accent);
+  margin-bottom: 24px;
 }
-.bio-exp__heading {
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.7;
-  letter-spacing: 0.05em;
+.bio blockquote {
+  font: italic clamp(23px, 2.45vw, 30px)/1.36 var(--quote);
+  letter-spacing: -.02em;
+  color: white;
+  text-wrap: pretty;
 }
-.bio-exp__line {
-  font-size: 15px;
-  line-height: 1.25;
+.bio figcaption { margin-top: 20px; }
+.bio-endorsement:focus-within { opacity: 1; transform: none; transition: none; }
+.bio #works { scroll-margin-top: var(--header-h); }
+.bio-works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.bio-works a { text-decoration: none; }
+.bio-works img { aspect-ratio: 1.6; width: 100%; object-fit: cover; }
+.bio-works h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0 6px;
+  font-size: clamp(19px, 2.2vw, 23px);
 }
-.bio-exp__line.is-sub {
-  padding-left: 66px;
+.bio-works p { font: 400 15px/1.5 var(--f-mono); color: #bbb; }
+.bio-collective { grid-template-columns: 2fr 3fr; }
+.bio-collective h2 { margin-bottom: 10px; }
+.bio-breath { margin: 32px 0 10px; font: 400 21px/1.4 var(--f-barlow); }
+.bio-breath bdi { color: white; font: 44px/1.4 var(--quote); margin-right: 10px; }
+.bio-breath-intro { font-size: 25px; }
+.bio-residency { max-width: 70ch; }
+.bio-venues { list-style: none; margin: 36px 0 0; padding: 0; }
+.bio-venues li {
+  display: grid;
+  grid-template-columns: 64px 2.5fr 1fr 1.1fr;
+  gap: 16px;
+  align-items: baseline;
+  border-top: var(--rule);
+  padding-block: 16px;
+  font-size: 17px;
 }
-
-/* ---------- Education ---------- */
-.bio-edu {
-  padding: 30px 0 28px;
+.bio-venues time { font: 16px/1.5 var(--f-mono); color: var(--accent); }
+.bio-venues strong { font-weight: 500; color: #fff; }
+.bio-venues span { color: #bbb; }
+.bio-venues a { justify-self: end; }
+.bio-endorsement {
+  padding: 0 6% var(--section-space);
+  text-align: center;
 }
-.bio-edu__h {
-  margin-left: 68px;
-  font-size: 26px;
-  font-weight: 500;
-  white-space: pre-wrap;
+.bio-endorsement blockquote { font-size: clamp(25px, 3.1vw, 36px); text-wrap: balance; }
+.bio-endorsement figcaption { font-size: 14px; }
+.bio-bookings { align-items: center; grid-template-columns: 1fr 1.1fr; }
+.bio-bookings img { width: 100%; height: auto; }
+.bio-bookings h2 { font-size: clamp(25px, 3.1vw, 36px); }
+.bio-email { display: block; width: fit-content; margin: 16px 0; color: white; font-weight: 500; }
+@media (min-width: 761px) and (max-width: 950px) {
+  .bio-portrait { align-self: center; }
+  .bio-identity { margin-top: 28px; }
 }
-.bio-edu__list {
-  list-style: none;
-  margin: 14px 0 0 90px;
-  padding: 0;
-  max-width: 839px;
-  font-size: 15px;
-  line-height: 1.25;
-}
-.bio-edu__list li::before {
-  content: '● ';
-}
-
-/* ---------- Bottom photo ---------- */
-.bio-bottom {
-  padding-top: 23px;
-}
-.bio-bottom img {
-  width: 873px;
-  height: 569px;
-  max-width: 100%;
-  object-fit: cover;
-  margin-left: 50px;
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 999px) {
-  .bio-intro {
-    padding: 64px 0 0;
-  }
-  .bio-intro__text {
-    width: auto;
-  }
-  .bio-founder {
-    padding-top: 32px;
-  }
-  .bio-founder__stage {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-  }
-  .bio-founder__portrait,
-  .bio-founder__caption {
-    position: static;
-  }
-  .bio-founder__portrait {
-    width: min(420px, 100%);
+@media (max-width: 760px) {
+  .bio { max-width: min(570px, calc(100% - 30px)); font-size: 17px; }
+  .bio-hero, .bio-practice, .bio-works, .bio-collective, .bio-bookings { grid-template-columns: minmax(0, 1fr); }
+  .bio-identity { grid-area: 1 / 1; align-self: end; padding-bottom: 4px; text-shadow: 0 1px 6px #000; }
+  .bio-portrait {
+    grid-area: 1 / 1;
+    width: min(89%, 325px);
     margin: 0 auto;
+    mask-image: linear-gradient(black 50%, transparent 97%);
   }
-  .bio-founder__portrait img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 420 / 549;
-  }
-  .bio-founder__caption {
-    margin-top: 20px;
-  }
-  .bio-founder__quote {
-    width: auto;
-    max-width: 420px;
-  }
-  .bio-founder__text {
-    width: auto;
-    margin: 20px 0 0;
-  }
-  .bio-spaced-h {
-    margin-left: 0;
-    font-size: 20px;
-  }
-  .bio-exp__block {
-    margin-left: 0;
-  }
-  .bio-exp__line.is-sub {
-    padding-left: 24px;
-  }
-  .bio-edu__h {
-    margin-left: 0;
-    font-size: 22px;
-  }
-  .bio-edu__list {
-    margin-left: 0;
-  }
-  .bio-bottom img {
-    margin: 0;
-    height: auto;
-    aspect-ratio: 873 / 569;
-  }
+  .bio h1 { font-size: clamp(48px, 14vw, 75px); margin-block: 6px 0; }
+  .bio-label { font-size: 13px; }
+  .bio-affiliation { font-size: 17px; }
+  .bio-lead { max-width: none; margin: 20px 0 38px; }
+  .bio-actions { gap: 4px 20px; }
+  .bio-link { font-size: clamp(13px, 3.9vw, 15px); gap: 6px; }
+  .bio-works { gap: 32px; }
+  .bio-works h3 { font-size: 22px; }
+  .bio-venues li { grid-template-columns: auto 1fr; gap: 3px 16px; }
+  .bio-venues :is(span, a) { grid-column: 2; justify-self: start; }
+  .bio-endorsement { padding-inline: 0; }
+  .bio-bookings img { order: 1; }
 }

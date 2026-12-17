@@ -181,7 +181,11 @@
 .home-contact__heading {
   font-family: var(--f-mono);
   font-weight: 700;
-  font-size: 52px;
+  font-size: clamp(23px, 2.4vw, 34px);
+  max-width: min(100%, 23ch);
+  margin-bottom: 16px;
+  padding-inline: 10px;
+  text-wrap: balance;
   line-height: normal;
   color: #000;
   text-align: center;
