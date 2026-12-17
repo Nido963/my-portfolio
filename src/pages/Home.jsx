@@ -109,7 +109,7 @@ function Contact({ contact }) {
     });
 
   return (
-    <section id="contact" className="home-contact" aria-label="Contact Us">
+    <section id="contact" className="home-contact" aria-label={contact.heading}>
       <div className="home-contact__col home-contact__col--fb">
         <iframe
           className="home-contact__fb"
